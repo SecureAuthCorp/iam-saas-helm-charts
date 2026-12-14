@@ -7,12 +7,25 @@
     ":disableRateLimiting"
   ],
   "timezone": "Etc/UTC",
+  "minimumReleaseAge": "7 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
   "labels": ["dependencies", "renovate"],
   "ignoreDeps": [
     "docker.secureauth.com/node-env",
     "docker.secureauth.com/rego-env"
   ],
   "packageRules": [
+    {
+      "description": "Renovate reads Docker release dates from Docker Hub only. Images looked up anywhere else (docker.secureauth.com, ghcr.io, quay.io, OCI charts) have no date, so they skip the cooldown.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["!docker.io/**", "!index.docker.io/**", "!registry-1.docker.io/**"],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Renovate cannot date these update types, so they skip the cooldown, matching Renovate's own security:minimumReleaseAge* presets.",
+      "matchUpdateTypes": ["lockFileMaintenance", "pin", "replacement", "bump", "lockfileUpdate", "rollback"],
+      "minimumReleaseAge": null
+    },
     {
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["minor", "patch"],
