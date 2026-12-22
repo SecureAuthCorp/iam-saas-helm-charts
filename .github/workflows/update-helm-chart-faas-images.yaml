@@ -52,7 +52,7 @@ jobs:
               yq "." charts/acp/values.yaml | diff -B - values.updated | patch charts/acp/values.yaml - || true
               rm -f values.updated charts/acp/values.yaml.orig
               if [ "$component" = "NODE" ]; then
-                docker run ${image} cat package.json | yq --prettyPrint --output-format yaml '(pick(["engines", "dependencies"]))' > charts/acp/files/${component,,}-${version,,}-package.yaml
+                docker run ${image} cat package.json | yq --prettyPrint --output-format yaml '(.internalDependencies // []) as $internal | pick(["engines", "dependencies"]) | .dependencies |= with_entries(select((.key | test("^@opentelemetry/") | not) and (.key as $k | $internal | any_c(. == $k) | not)))' > charts/acp/files/${component,,}-${version,,}-package.yaml
               fi
             fi
           done
