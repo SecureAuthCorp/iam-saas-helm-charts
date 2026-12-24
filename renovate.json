@@ -46,7 +46,7 @@
     {
       "description": "pluto release baked into the root Dockerfile. Tags are vX.Y.Z; the ARG stores X.Y.Z, so strip the leading v.",
       "customType": "regex",
-      "fileMatch": ["^Dockerfile$"],
+      "managerFilePatterns": ["/^Dockerfile$/"],
       "matchStrings": ["ARG PLUTO_VERSION=(?<currentValue>.+)"],
       "depNameTemplate": "FairwindsOps/pluto",
       "datasourceTemplate": "github-releases",
@@ -55,7 +55,7 @@
     {
       "description": "kubeconform release baked into the root Dockerfile. The ARG stores the vX.Y.Z tag verbatim.",
       "customType": "regex",
-      "fileMatch": ["^Dockerfile$"],
+      "managerFilePatterns": ["/^Dockerfile$/"],
       "matchStrings": ["ARG KUBECONFORM_VERSION=(?<currentValue>.+)"],
       "depNameTemplate": "yannh/kubeconform",
       "datasourceTemplate": "github-releases"
