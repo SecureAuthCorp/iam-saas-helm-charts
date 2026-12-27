@@ -18,7 +18,7 @@ jobs:
       - name: Helm package charts/acp
         run: helm package charts/acp
 
-      - uses: jfrog/setup-jfrog-cli@deda456d982fc5e9a7a020b63eb0d2968aedd33e # v5
+      - uses: jfrog/setup-jfrog-cli@6675b0cafba62cbd35fa7ea400b8add57b450719 # v5
         env:
           JF_ENV_1: ${{ secrets.JF_ARTIFACTORY_SECRET_1 }}
 
@@ -34,7 +34,7 @@ jobs:
       - name: Helm package charts/acp-cd
         run: helm package charts/acp-cd
 
-      - uses: jfrog/setup-jfrog-cli@deda456d982fc5e9a7a020b63eb0d2968aedd33e # v5
+      - uses: jfrog/setup-jfrog-cli@6675b0cafba62cbd35fa7ea400b8add57b450719 # v5
         env:
           JF_ENV_1: ${{ secrets.JF_ARTIFACTORY_SECRET_1 }}
 
@@ -51,7 +51,7 @@ jobs:
       - name: Helm package charts/kube-acp-stack
         run: helm package -u charts/kube-acp-stack
 
-      - uses: jfrog/setup-jfrog-cli@deda456d982fc5e9a7a020b63eb0d2968aedd33e # v5
+      - uses: jfrog/setup-jfrog-cli@6675b0cafba62cbd35fa7ea400b8add57b450719 # v5
         env:
           JF_ENV_1: ${{ secrets.JF_ARTIFACTORY_SECRET_1 }}
 
@@ -67,7 +67,7 @@ jobs:
       - name: Helm package charts/openbanking
         run: helm package charts/openbanking
 
-      - uses: jfrog/setup-jfrog-cli@deda456d982fc5e9a7a020b63eb0d2968aedd33e # v5
+      - uses: jfrog/setup-jfrog-cli@6675b0cafba62cbd35fa7ea400b8add57b450719 # v5
         env:
           JF_ENV_1: ${{ secrets.JF_ARTIFACTORY_SECRET_1 }}
 
